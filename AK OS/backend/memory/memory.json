@@ -1,0 +1,68 @@
+{
+    "memory": {
+        "name": "Arun",
+        "school": "D:\\SchoolProject",
+        "project_akos": "C:\\Users\\ARUN\\heavy-ai-os"
+    },
+    "aliases": {
+        "yt": "youtube"
+    },
+    "history": [
+        {
+            "time": "2026-05-31 04:07:53",
+            "command": "open chrome"
+        },
+        {
+            "time": "2026-05-31 07:56:50",
+            "command": "memory stats"
+        },
+        {
+            "time": "2026-05-31 07:58:41",
+            "command": "recall name"
+        },
+        {
+            "time": "2026-05-31 07:58:41",
+            "command": "memory stats"
+        },
+        {
+            "time": "2026-05-31 08:07:52",
+            "command": "remember codex_test as ok"
+        },
+        {
+            "time": "2026-05-31 08:07:52",
+            "command": "recall codex_test"
+        },
+        {
+            "time": "2026-05-31 08:07:52",
+            "command": "memory stats"
+        },
+        {
+            "time": "2026-05-31 08:07:52",
+            "command": "recall codex_test"
+        },
+        {
+            "time": "2026-05-31 08:38:54",
+            "command": "recall name"
+        },
+        {
+            "time": "2026-05-31 08:40:45",
+            "command": "recall name"
+        },
+        {
+            "time": "2026-06-03 22:01:17",
+            "command": "memory stats"
+        },
+        {
+            "time": "2026-06-03 22:03:08",
+            "command": "memory stats"
+        },
+        {
+            "time": "2026-06-03 22:19:35",
+            "command": "memory stats"
+        },
+        {
+            "time": "2026-06-03 22:26:32",
+            "command": "memory stats"
+        }
+    ]
+}

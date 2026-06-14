@@ -1,0 +1,1 @@
+from voice.text_to_speech import speak

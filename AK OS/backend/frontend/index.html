@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AK OS</title>
+
+<style>
+body{
+    background:#111;
+    color:white;
+    font-family:Arial;
+    padding:20px;
+}
+
+input{
+    width:80%;
+    padding:10px;
+}
+
+button{
+    padding:10px;
+}
+
+pre{
+    background:#222;
+    padding:20px;
+    white-space:pre-wrap;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>AK OS</h1>
+
+<input id="prompt" placeholder="Enter task">
+
+<button onclick="sendTask()">
+Run
+</button>
+
+<hr>
+
+<pre id="output"></pre>
+
+<script>
+
+async function sendTask(){
+
+    let prompt =
+        document.getElementById("prompt").value;
+
+    let response =
+        await fetch(
+            `/ask?prompt=${encodeURIComponent(prompt)}`
+        );
+
+    let data =
+        await response.json();
+
+    document.getElementById(
+        "output"
+    ).textContent =
+        data.response;
+}
+
+</script>
+
+</body>
+</html>

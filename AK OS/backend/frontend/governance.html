@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AK OS — Governance Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121820;
+      --border: #1e2a38;
+      --text: #e8eef5;
+      --muted: #8fa3b8;
+      --accent: #3b82f6;
+      --good: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #101826, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0; font-size: 1.5rem; letter-spacing: 0.04em; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      font-size: 0.85rem;
+    }
+    main {
+      padding: 24px 32px 40px;
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .score {
+      background: #0d1219;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .score-label { color: var(--muted); font-size: 0.8rem; }
+    .score-value { font-size: 1.6rem; font-weight: 700; margin-top: 4px; }
+    .overall {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 16px;
+      border-color: var(--accent);
+    }
+    .checklist, .list { list-style: none; padding: 0; margin: 0; }
+    .checklist li, .list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .checklist li:last-child, .list li:last-child { border-bottom: none; }
+    .pass { color: var(--good); }
+    .fail { color: var(--bad); }
+    .priorities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #0d1219;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .wide { grid-column: 1 / -1; }
+    form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    input, button {
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0d1219;
+      color: var(--text);
+      padding: 10px 12px;
+      font: inherit;
+    }
+    input { flex: 1; min-width: 220px; }
+    button {
+      background: var(--accent);
+      border-color: var(--accent);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .meta { color: var(--muted); font-size: 0.82rem; margin-top: 10px; }
+    .error { color: var(--bad); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AK OS Governance Dashboard</h1>
+      <div class="subtitle">Constitutional maturity, compliance, and audit visibility</div>
+    </div>
+    <div class="badge" id="versionBadge">Loading…</div>
+  </header>
+
+  <main>
+    <section class="panel wide">
+      <h2>Maturity Scores</h2>
+      <div class="score-grid" id="scores"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Compliance Checks</h2>
+      <ul class="checklist" id="compliance"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Constitutional Priorities</h2>
+      <div class="priorities" id="priorities"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Metrics</h2>
+      <ul class="list" id="metrics"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Services</h2>
+      <ul class="list" id="services"></ul>
+    </section>
+
+    <section class="panel wide">
+      <h2>Recent Constitutional Actions</h2>
+      <ul class="list" id="actions"></ul>
+    </section>
+
+    <section class="panel wide">
+      <h2>Propose Amendment</h2>
+      <form id="amendmentForm">
+        <input id="amendmentSummary" placeholder="Describe the proposed constitutional change" required>
+        <button type="submit">Submit Proposal</button>
+      </form>
+      <div class="meta" id="amendmentStatus"></div>
+    </section>
+  </main>
+
+  <script>
+    const scoreColor = (value) => {
+      if (value >= 85) return "var(--good)";
+      if (value >= 65) return "var(--warn)";
+      return "var(--bad)";
+    };
+
+    async function loadDashboard() {
+      const response = await fetch("/governance/dashboard");
+      if (!response.ok) throw new Error("Dashboard unavailable");
+      return response.json();
+    }
+
+    function renderScores(maturity) {
+      const container = document.getElementById("scores");
+      container.innerHTML = "";
+      const entries = Object.entries(maturity);
+      for (const [key, value] of entries) {
+        const div = document.createElement("div");
+        div.className = "score" + (key === "overall" ? " overall" : "");
+        div.innerHTML = `
+          <div class="score-label">${key.replaceAll("_", " ")}</div>
+          <div class="score-value" style="color:${scoreColor(value)}">${value}</div>
+        `;
+        container.appendChild(div);
+      }
+    }
+
+    function renderCompliance(checks) {
+      const list = document.getElementById("compliance");
+      list.innerHTML = checks.map(item => `
+        <li>
+          <span>${item.label}</span>
+          <span class="${item.passed ? "pass" : "fail"}">${item.passed ? "PASS" : "FAIL"}</span>
+        </li>
+      `).join("");
+    }
+
+    function renderPriorities(priorities) {
+      document.getElementById("priorities").innerHTML = priorities.map((item, index) =>
+        `<span class="pill">${index + 1}. ${item.replaceAll("_", " ")}</span>`
+      ).join("");
+    }
+
+    function renderMetrics(metrics) {
+      document.getElementById("metrics").innerHTML = Object.entries(metrics).map(([key, value]) => `
+        <li><span>${key.replaceAll("_", " ")}</span><span>${value}</span></li>
+      `).join("");
+    }
+
+    function renderServices(services) {
+      const entries = Object.entries(services || {});
+      document.getElementById("services").innerHTML = entries.length
+        ? entries.map(([name, info]) => `
+            <li><span>${name}</span><span>${info.status || "unknown"}</span></li>
+          `).join("")
+        : "<li><span>No services registered</span><span>—</span></li>";
+    }
+
+    function renderActions(actions) {
+      document.getElementById("actions").innerHTML = actions.length
+        ? actions.map(item => `
+            <li>
+              <span>${item.operation || "—"} (${item.action_class || "—"})</span>
+              <span>${item.timestamp || "—"}</span>
+            </li>
+          `).join("")
+        : "<li><span>No constitutional actions logged yet</span><span>—</span></li>";
+    }
+
+    async function refresh() {
+      try {
+        const data = await loadDashboard();
+        document.getElementById("versionBadge").textContent =
+          `${data.constitution.version} · ${data.constitution.status}`;
+        renderScores(data.maturity);
+        renderCompliance(data.compliance_checks);
+        renderPriorities(data.constitution.priority_order || []);
+        renderMetrics(data.metrics);
+        renderServices(data.services);
+        renderActions(data.recent_constitutional_actions || []);
+      } catch (error) {
+        document.getElementById("versionBadge").textContent = "Unavailable";
+        document.getElementById("scores").innerHTML =
+          `<div class="error">Failed to load dashboard: ${error.message}</div>`;
+      }
+    }
+
+    document.getElementById("amendmentForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const summary = document.getElementById("amendmentSummary").value.trim();
+      const status = document.getElementById("amendmentStatus");
+      if (!summary) return;
+      status.textContent = "Submitting…";
+      try {
+        const response = await fetch("/governance/amendments", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ summary, proposer: "dashboard" }),
+        });
+        const data = await response.json();
+        status.textContent = data.status === "proposed"
+          ? "Amendment proposed and logged for review."
+          : (data.message || "Submission failed.");
+        document.getElementById("amendmentSummary").value = "";
+        await refresh();
+      } catch (error) {
+        status.textContent = `Error: ${error.message}`;
+      }
+    });
+
+    refresh();
+    setInterval(refresh, 30000);
+  </script>
+</body>
+</html>

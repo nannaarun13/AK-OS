@@ -1,0 +1,5 @@
+models:
+  - name: Gemini 2.5 Flash
+    provider: gemini
+    model: gemini-2.5-flash
+    apiKey: "gen-lang-client-0722229232"

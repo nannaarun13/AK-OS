@@ -1,0 +1,9 @@
+Main Thread
+    │
+    └── VoiceThread
+            │
+            └── voice/main_voice_loop.py
+                    │
+                    └── voice_router.py
+                            │
+                            └── browser_agent.py

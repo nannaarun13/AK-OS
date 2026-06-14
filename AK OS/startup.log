@@ -1,0 +1,84 @@
+[2026-06-14 19:07:47] ============================================================
+[2026-06-14 19:07:47] AK OS BOOT
+[2026-06-14 19:07:47] ============================================================
+[2026-06-14 19:07:47] Checking environment...
+[2026-06-14 19:07:47] Environment OK
+[2026-06-14 19:07:47] Loading backend...
+[2026-06-14 19:07:48] Backend loaded
+[2026-06-14 19:07:48] Starting AK OS...
+{"timestamp": "2026-06-14T19:07:48", "level": "INFO", "logger": "AKOS.StartupManager", "message": "============================================================"}
+{"timestamp": "2026-06-14T19:07:48", "level": "INFO", "logger": "AKOS.StartupManager", "message": "AK OS PRODUCTION BOOT SEQUENCE INITIATED"}
+{"timestamp": "2026-06-14T19:07:48", "level": "INFO", "logger": "AKOS.StartupManager", "message": "============================================================"}
+2026-06-14 19:07:52,173 | INFO | AKOS.VoiceAgent | VoiceAgent initialized successfully.
+cannot import name 'MemoryManager' from 'core.memory' (C:\Users\ARUN\heavy-ai-os\backend\core\memory.py)
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] MemoryAgent registered."}
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[OK] MemoryAgent initialized."}
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] BrowserAgent registered."}
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[OK] BrowserAgent initialized."}
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] OrchestratorAgent registered."}
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[OK] OrchestratorAgent initialized."}
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] SpeechToText registered."}
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[OK] SpeechToText initialized."}
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] TextToSpeech registered."}
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[OK] TextToSpeech initialized."}
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] VoiceRouter registered."}
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[OK] VoiceRouter initialized."}
+2026-06-14 19:07:52,410 | INFO | AKOS.VoiceAgent | VoiceAgent initialized successfully.
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] VoiceAgent registered."}
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[OK] VoiceAgent initialized."}
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] Dashboard registered."}
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[OK] Dashboard initialized."}
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] API registered."}
+{"timestamp": "2026-06-14T19:07:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[OK] API initialized."}
+INFO:     Started server process [10392]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:7002 (Press CTRL+C to quit)
+{"timestamp": "2026-06-14T19:08:22", "level": "WARNING", "logger": "AKOS.StartupManager", "message": "[WATCHDOG] BrowserAgent unhealthy. Restarting..."}
+{"timestamp": "2026-06-14T19:08:22", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[UNREGISTER] BrowserAgent unregistered."}
+{"timestamp": "2026-06-14T19:08:22", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] BrowserAgent registered."}
+{"timestamp": "2026-06-14T19:08:22", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[RECOVERY] BrowserAgent restarted."}
+{"timestamp": "2026-06-14T19:08:22", "level": "WARNING", "logger": "AKOS.StartupManager", "message": "[WATCHDOG] VoiceRouter unhealthy. Restarting..."}
+{"timestamp": "2026-06-14T19:08:22", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[UNREGISTER] VoiceRouter unregistered."}
+{"timestamp": "2026-06-14T19:08:22", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] VoiceRouter registered."}
+{"timestamp": "2026-06-14T19:08:22", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[RECOVERY] VoiceRouter restarted."}
+{"timestamp": "2026-06-14T19:08:52", "level": "WARNING", "logger": "AKOS.StartupManager", "message": "[WATCHDOG] BrowserAgent unhealthy. Restarting..."}
+{"timestamp": "2026-06-14T19:08:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[UNREGISTER] BrowserAgent unregistered."}
+{"timestamp": "2026-06-14T19:08:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] BrowserAgent registered."}
+{"timestamp": "2026-06-14T19:08:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[RECOVERY] BrowserAgent restarted."}
+{"timestamp": "2026-06-14T19:08:52", "level": "WARNING", "logger": "AKOS.StartupManager", "message": "[WATCHDOG] VoiceRouter unhealthy. Restarting..."}
+{"timestamp": "2026-06-14T19:08:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[UNREGISTER] VoiceRouter unregistered."}
+{"timestamp": "2026-06-14T19:08:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] VoiceRouter registered."}
+{"timestamp": "2026-06-14T19:08:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[RECOVERY] VoiceRouter restarted."}
+{"timestamp": "2026-06-14T19:09:22", "level": "WARNING", "logger": "AKOS.StartupManager", "message": "[WATCHDOG] BrowserAgent unhealthy. Restarting..."}
+{"timestamp": "2026-06-14T19:09:22", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[UNREGISTER] BrowserAgent unregistered."}
+{"timestamp": "2026-06-14T19:09:22", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] BrowserAgent registered."}
+{"timestamp": "2026-06-14T19:09:22", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[RECOVERY] BrowserAgent restarted."}
+{"timestamp": "2026-06-14T19:09:22", "level": "WARNING", "logger": "AKOS.StartupManager", "message": "[WATCHDOG] VoiceRouter unhealthy. Restarting..."}
+{"timestamp": "2026-06-14T19:09:22", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[UNREGISTER] VoiceRouter unregistered."}
+{"timestamp": "2026-06-14T19:09:22", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] VoiceRouter registered."}
+{"timestamp": "2026-06-14T19:09:22", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[RECOVERY] VoiceRouter restarted."}
+{"timestamp": "2026-06-14T19:09:52", "level": "WARNING", "logger": "AKOS.StartupManager", "message": "[WATCHDOG] BrowserAgent unhealthy. Restarting..."}
+{"timestamp": "2026-06-14T19:09:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[UNREGISTER] BrowserAgent unregistered."}
+{"timestamp": "2026-06-14T19:09:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] BrowserAgent registered."}
+{"timestamp": "2026-06-14T19:09:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[RECOVERY] BrowserAgent restarted."}
+{"timestamp": "2026-06-14T19:09:52", "level": "WARNING", "logger": "AKOS.StartupManager", "message": "[WATCHDOG] VoiceRouter unhealthy. Restarting..."}
+{"timestamp": "2026-06-14T19:09:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[UNREGISTER] VoiceRouter unregistered."}
+{"timestamp": "2026-06-14T19:09:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] VoiceRouter registered."}
+{"timestamp": "2026-06-14T19:09:52", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[RECOVERY] VoiceRouter restarted."}
+{"timestamp": "2026-06-14T19:10:22", "level": "WARNING", "logger": "AKOS.StartupManager", "message": "[WATCHDOG] BrowserAgent unhealthy. Restarting..."}
+{"timestamp": "2026-06-14T19:10:22", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[UNREGISTER] BrowserAgent unregistered."}
+{"timestamp": "2026-06-14T19:10:22", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] BrowserAgent registered."}
+{"timestamp": "2026-06-14T19:10:22", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[RECOVERY] BrowserAgent restarted."}
+{"timestamp": "2026-06-14T19:10:23", "level": "WARNING", "logger": "AKOS.StartupManager", "message": "[WATCHDOG] VoiceRouter unhealthy. Restarting..."}
+{"timestamp": "2026-06-14T19:10:23", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[UNREGISTER] VoiceRouter unregistered."}
+{"timestamp": "2026-06-14T19:10:23", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] VoiceRouter registered."}
+{"timestamp": "2026-06-14T19:10:23", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[RECOVERY] VoiceRouter restarted."}
+{"timestamp": "2026-06-14T19:10:53", "level": "WARNING", "logger": "AKOS.StartupManager", "message": "[WATCHDOG] BrowserAgent unhealthy. Restarting..."}
+{"timestamp": "2026-06-14T19:10:53", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[UNREGISTER] BrowserAgent unregistered."}
+{"timestamp": "2026-06-14T19:10:53", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] BrowserAgent registered."}
+{"timestamp": "2026-06-14T19:10:53", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[RECOVERY] BrowserAgent restarted."}
+{"timestamp": "2026-06-14T19:10:53", "level": "WARNING", "logger": "AKOS.StartupManager", "message": "[WATCHDOG] VoiceRouter unhealthy. Restarting..."}
+{"timestamp": "2026-06-14T19:10:53", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[UNREGISTER] VoiceRouter unregistered."}
+{"timestamp": "2026-06-14T19:10:53", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[REGISTER] VoiceRouter registered."}
+{"timestamp": "2026-06-14T19:10:53", "level": "INFO", "logger": "AKOS.StartupManager", "message": "[RECOVERY] VoiceRouter restarted."}

@@ -1,0 +1,102 @@
+# AK OS backend requirements
+#
+# Python: 3.11 recommended
+# Windows note: PyAudio, OpenCV, and some voice/vision packages may need
+# system-level binaries or wheels that match your Python version.
+
+# ==========================================
+# Core API runtime
+# ==========================================
+
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+requests
+python-multipart
+websockets
+
+# ==========================================
+# AI providers and local model routing
+# ==========================================
+
+openai
+google-generativeai
+
+# ==========================================
+# Voice input/output
+# ==========================================
+
+SpeechRecognition
+PyAudio
+pyttsx3
+edge-tts
+playsound
+faster-whisper
+
+# ==========================================
+# Wake words and language detection
+# ==========================================
+
+openwakeword
+langdetect
+
+# ==========================================
+# Browser and web automation
+# ==========================================
+
+selenium
+webdriver-manager
+playwright
+
+# ==========================================
+# Desktop automation
+# ==========================================
+
+pyautogui
+pyperclip
+Pillow
+
+# ==========================================
+# Vision, OCR, and screen analysis
+# ==========================================
+
+opencv-python
+pytesseract
+numpy
+
+# ==========================================
+# Knowledge, RAG, PDFs, and vector memory
+# ==========================================
+
+chromadb
+sentence-transformers
+pypdf
+scikit-learn
+
+# ==========================================
+# Cloud and device sync
+# ==========================================
+
+pymongo
+
+# ==========================================
+# System monitoring and scheduling
+# ==========================================
+
+psutil
+apscheduler
+
+# ==========================================
+# Desktop UI and visual tools
+# ==========================================
+
+customtkinter
+pygame
+
+# ==========================================
+# Testing
+# ==========================================
+
+pytest
+prometheus_client

@@ -1,0 +1,6 @@
+def check_updates():
+
+    return {
+        "current":"1.0.0",
+        "latest":"1.0.0"
+    }

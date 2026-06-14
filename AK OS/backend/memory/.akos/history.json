@@ -1,0 +1,33 @@
+{
+    "commands": [
+        {
+            "timestamp": 1780195072.5270495,
+            "command": "remember codex_test as ok"
+        },
+        {
+            "timestamp": 1780195072.5299053,
+            "command": "recall codex_test"
+        },
+        {
+            "timestamp": 1780195072.5319703,
+            "command": "memory stats"
+        },
+        {
+            "timestamp": 1780195171.9931545,
+            "command": "list projects"
+        },
+        {
+            "timestamp": 1780195171.9952,
+            "command": "continue project"
+        },
+        {
+            "timestamp": 1780196934.0231164,
+            "command": "recall name"
+        },
+        {
+            "timestamp": 1780197045.8593273,
+            "command": "recall name"
+        }
+    ],
+    "sessions": []
+}

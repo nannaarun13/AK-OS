@@ -1,0 +1,38 @@
+{
+  "document": "AKOS_OMEGA_INFINITE_CONSTITUTION",
+  "version": "1.0.0-OMEGA",
+  "status": "ratified",
+  "effective_date": "2026-06-14",
+  "approved_by": "User (ARUN)",
+  "source_path": "governance/AKOS_OMEGA_INFINITE_CONSTITUTION.md",
+  "cursor_rule": ".cursor/rules/akos-constitution.mdc",
+  "priority_order": [
+    "user_safety",
+    "user_authority",
+    "security",
+    "privacy",
+    "truthfulness",
+    "reliability",
+    "compliance",
+    "transparency",
+    "sustainability",
+    "performance",
+    "innovation",
+    "expansion"
+  ],
+  "action_classes": [
+    "planned",
+    "simulated",
+    "recommended",
+    "authorized",
+    "executed"
+  ],
+  "expansion_cycle": [
+    "discover",
+    "evaluate",
+    "validate",
+    "govern",
+    "recommend",
+    "integrate"
+  ]
+}
